@@ -2,6 +2,8 @@ import DeficitStructure
 import DeficitCounterexample
 import TwoPrimeDeficit
 import WindowValuations
+import TernaryClass
+import EndpointObstruction
 
 #print axioms Erdos396.WeightedOffsets.lcm_weighted_offsets
 #print axioms Erdos396.WeightedOffsets.width_eighteen
@@ -20,3 +22,10 @@ import WindowValuations
 #print axioms WindowResearch.sparseCarryCover
 #print axioms WindowResearch.scaledCarryFiberBound
 #print axioms Erdos396Window.prime_window_test
+#print axioms Erdos396TernaryClass.passes_prime_three
+#print axioms Erdos396TernaryClass.window_valuation
+#print axioms Erdos396TernaryClass.central_valuation
+#print axioms Erdos396TernaryClass.central_valuation_of_zero_one_ternary
+#print axioms Erdos396.EndpointObstruction.prime_power_le_twice_cofactor
+#print axioms Erdos396.EndpointObstruction.prime_power_at_offset_le_twice_cofactor
+#print axioms Erdos396.EndpointObstruction.monomial_endpoint_bound

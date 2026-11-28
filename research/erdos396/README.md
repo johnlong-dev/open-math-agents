@@ -23,6 +23,14 @@ For the 18-factor search we also checked $n=19{,}377{,}914$. It passes every pri
 
 The relative density estimate for polynomial families has a written proof and two kernel-checked finite counting bounds. The remaining existence question requires control of larger primes at the same endpoints. [Polynomial cutoff](PolynomialCutoff.md) · [Carry count](CarryCover.lean) · [Per-prime window recursion](WindowValuations.lean)
 
+## The 18-factor search
+
+We constructed a family of 33,554,432 endpoints whose low base-three digits force exactly nine factors of 3 on both sides of the divisibility test when the higher digits are all 0 or 1. A second program verified a deficient prime at every endpoint. In 22,705,528 cases the recorded prime exceeded $\sqrt{2n}$. This excludes the entire specified family. [Search, results and replay instructions](ternary/README.md) · [Formal proof of the ternary identity](TernaryClass.lean)
+
+We also verified the 16 published blocks in A375077 and Dehorty's additional 10-factor example at their reported widths. All 137 distinct positive 18-factor windows containing any of those blocks fail. The two extensions of the 17-factor example illustrate the obstruction. At $n=20{,}021{,}368{,}432{,}952{,}099$, the product needs two primes absent from $B(n)$, namely 39,679 and 12,013,892,699. At $n+1$ the only missing prime is 51,774,937,763. Those two extensions had already been identified on the problem desk. [OEIS endpoint list](https://raw.githubusercontent.com/oeis/oeisdata/main/seq/A375/A375077.seq) · [Additional published example](https://github.com/jdehorty/erdos396#results) · [Recheck any endpoint](ternary/verify_width_eighteen_search.py)
+
+For a window containing a fixed monomial $Ct^D$, at least a proportion $\log 2-o(1)$ of the parameters fail at a large prime even while passing every test up to a prescribed subpower cutoff. The elementary prime-power bound behind this obstruction is kernel-checked. The density calculation and the comparison with translated smooth families have written proofs. [Prime-power bound](EndpointObstruction.lean) · [Smooth families and the remaining primes](PolynomialCutoff.md#testing-a-smooth-number-construction)
+
 ## Reproducing the checks
 
 After the standard Left to Solve setup, run `bash research/erdos396/check.sh` from the repository root. A custom formal-conjectures checkout can be supplied through `OMA_FC`. The script compiles the Lean modules, checks the axiom report for the named results, and reruns both numerical certificates with Python's standard library. It writes compiled files under `.oma/erdos396-checked`. The numerical verifier factors each window term by trial division and independently counts primes in factorials using Legendre's formula. [Check script](check.sh) · [Audited declarations](Audit.lean)

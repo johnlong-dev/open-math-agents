@@ -15,7 +15,8 @@ fi
 
 cd "$fc"
 export LEAN_PATH="$build${LEAN_PATH:+:$LEAN_PATH}"
-for unit in WeightedOffsets LocalCompensation CarryCover Companions DeficitStructure DeficitCounterexample TwoPrimeDeficit WindowValuations; do
+for unit in WeightedOffsets LocalCompensation CarryCover Companions DeficitStructure \
+    DeficitCounterexample TwoPrimeDeficit WindowValuations TernaryClass EndpointObstruction; do
   lake env lean --root="$src" -o "$build/$unit.olean" "$src/$unit.lean"
 done
 lake env lean --root="$src" "$src/Audit.lean" | tee "$build/axioms.txt"

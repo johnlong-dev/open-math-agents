@@ -47,3 +47,24 @@ For any real $x>1$, $\sum_{x<p\le x^2}1/p\le4$. Indeed, for $p\le M=\lfloor x^2\
 For integral $K$, the band $2^jK\le k<2^{j+1}K$ lies in $(x,x^2]$ with $x=X^{1/(2^{j+1}K)}$. Summing the carry estimate over these bands gives the displayed bound. The discarded square classes contribute at most $2wd\sum_{m>P}m^{-2}$. Take the limsup as $X\to\infty$ with $P,K$ fixed and use the fixed-prime result for $p\le P$. Then send $P$ to infinity. The geometric tail tends to zero as $K\to\infty$, yielding both corollaries.
 
 For width 18 and a quadratic polynomial, the formula with $K=65$ leaves a lower limiting proportion exceeding 99% that passes all primes through $X^{1/65}$. Establishing a positive intersection with the passes at larger primes is still required for an 18-factor witness.
+
+## Testing a smooth-number construction
+
+Balog and Wooley constructed long strings of consecutive integers whose prime factors are small relative to the integers themselves. A fixed instance of their cyclotomic construction suggests the polynomial family $n=Ct^D$. For offsets $j=1,\ldots,17$, one can take pairwise coprime exponents $\gamma_j$ with $D=\prod_j\gamma_j$ and choose $C$ so that $n/j=(c_jt^{D/\gamma_j})^{\gamma_j}$. Fixing those requirements fixes each prime exponent of $C$ modulo $D$ by the Chinese remainder theorem. [Balog and Wooley, §2, equations (2.11) and (2.17)–(2.21)](https://www.math.purdue.edu/~twooley/publ/1998%20consec.pdf#page=5)
+
+The displayed cyclotomic factors of $n-j$ have maximum degree $A_j=(D/\gamma_j)\varphi(\gamma_j)$ in $t$. Some $\gamma_j\le D^{1/17}$, so $A=\max_j A_j\ge D^{16/17}$. The resulting factor-size bound is $O(X^A)$ for $t\le X$. The carry estimate reaches primes only through $X^{1/K}$. Even when $A/D$ is small in endpoint units, a range of primes between the two estimates requires a separate argument. This comparison concerns the factors in that explicit construction. Other factorizations or new bounds on their prime divisors might improve it.
+
+There is also a direct obstruction when the monomial $n=Ct^D$ lies at the endpoint of the window. Let $C,D\ge1$, let $p^a\mid t$, and write $t=p^au$. Multiplying a number by a power of $p$ appends zero digits in base $p$, preserving the number of carries when it is doubled. Thus $v_p(B(n))=v_p(B(Cu^D))$. Since the latter has at most $\lfloor\log_p(2Cu^D)\rfloor$ carries, $n\mid B(n)$ implies
+
+$$p^{aD}\le 2Cu^D,\qquad p^{2a}\le (2C)^{1/D}t.$$
+
+The first inequality is checked in Lean and the second follows by multiplying by $p^{aD}$ and taking a $D$-th root. The same bound holds at any fixed offset $i$ with $n-i=Ct^D$ as soon as $2i<p$ and $a\ge1$. The low digit $i$ produces no carry when doubled, so $v_p(B(n))=v_p(B(Cu^D))$ here too. [Endpoint and offset bounds](EndpointObstruction.lean)
+
+Put $H=(2C)^{1/D}$. Each $t\le X$ divisible by a prime $p>\sqrt{HX}$ violates the necessary condition. Such primes cannot both divide a single $t\le X$. By Mertens' theorem for reciprocal primes and $\pi(X)=o(X)$, the fraction of excluded parameters tends to
+
+$$\frac1X\sum_{\sqrt{HX}<p\le X}\lfloor X/p\rfloor
+=\sum_{\sqrt{HX}<p\le X}p^{-1}+o(1)\longrightarrow\log 2.$$
+
+For any chosen cutoff $X^{o(1)}$, the earlier estimate therefore shows that a lower limiting fraction of at least $\log 2$ passes that cutoff and still fails the full test whenever the window contains $Ct^D$ at a fixed offset. For $X$ large, every prime counted in the sum exceeds $2i$.
+
+The translated window $Ct^D-1,\ldots,Ct^D-18$ omits the monomial. Its analogous cyclotomic degree bound is $D^{17/18}$. Other event contributors have supplied a formal proof for the positive translates $At^D+1,\ldots,At^D+w$: given $k\ge1$, infinitely many such windows have all factors $p\le n^{1/k}$ and pass every prime through $n^{1/E}$ for a fixed $E$. A proof covering the intermediate primes on the same endpoints is still needed. [Parallel parameter cutoff](https://github.com/nocluetoday/open-math-agents/blob/a8401c0b3adff6f5600f77755c5ef30085075817/research/Erdos396/nocluetoday/RelativePowerFinal.lean#L296) · [Smooth-window transfer](https://github.com/nocluetoday/open-math-agents/blob/72ce4d535fb47825db5e41ce1487428971073f04/research/Erdos396/nocluetoday/SmoothCarryWindow.lean#L64)
