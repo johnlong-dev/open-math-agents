@@ -1,0 +1,22 @@
+import DeficitStructure
+import DeficitCounterexample
+import TwoPrimeDeficit
+import WindowValuations
+
+#print axioms Erdos396.WeightedOffsets.lcm_weighted_offsets
+#print axioms Erdos396.WeightedOffsets.width_eighteen
+#print axioms Erdos396Deficit.exists_width_six_deficit_two
+#print axioms Erdos396Deficit.second_term_deficit
+#print axioms Erdos396TwoPrimeDeficit.exists_width_four_two_prime_deficit
+#print axioms Erdos396LocalCompensation.passesAllBarrierPrimes
+#print axioms Erdos396LocalCompensation.standaloneDeficits
+#print axioms Erdos396LocalCompensation.endpointFails
+#print axioms Erdos396LocalCompensation.recovered_deficit_power_le_twice_offset
+#print axioms Erdos396.DeficitStructure.deficient_neighbors
+#print axioms Erdos396.DeficitStructure.binary_deficit_le_one
+#print axioms Erdos396.DeficitStructure.isolated_deficit_le_one
+#print axioms Erdos396.DeficitStructure.width_eighteen_multi_prime
+#print axioms Erdos396.DeficitStructure.count_deficient_in_window
+#print axioms WindowResearch.sparseCarryCover
+#print axioms WindowResearch.scaledCarryFiberBound
+#print axioms Erdos396Window.prime_window_test
